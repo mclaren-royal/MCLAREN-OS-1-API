@@ -1,0 +1,117 @@
+/* General Body */
+body {
+    background-color: #111827; /* dark gray background */
+    color: #f9fafb; /* light text */
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+}
+
+/* Header */
+header {
+    background-color: #1f2937; /* slightly lighter gray */
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+}
+
+/* Headings */
+h1, h2 {
+    font-weight: 700;
+}
+
+/* Highlighted Titles */
+h1 {
+    color: #facc15; /* yellow accent */
+}
+
+h2 {
+    color: #fbbf24; /* lighter yellow accent */
+}
+
+/* Paragraphs */
+p, li, pre {
+    color: #d1d5db; /* gray text */
+}
+
+/* Buttons */
+button {
+    background-color: #fbbf24; /* yellow */
+    color: #111827; /* dark text */
+    font-weight: 600;
+    padding: 0.5rem 1.25rem;
+    border-radius: 0.5rem;
+    transition: background-color 0.3s ease;
+    cursor: pointer;
+    border: none;
+}
+
+button:hover {
+    background-color: #f59e0b; /* darker yellow on hover */
+}
+
+/* Textareas */
+textarea {
+    background-color: #1f2937;
+    color: #f9fafb;
+    padding: 0.75rem;
+    border-radius: 0.5rem;
+    width: 100%;
+    resize: vertical;
+    border: 1px solid #374151;
+    transition: border-color 0.2s ease;
+}
+
+textarea:focus {
+    outline: none;
+    border-color: #fbbf24;
+}
+
+/* Output pre */
+pre {
+    background-color: #1f2937;
+    padding: 1rem;
+    border-radius: 0.5rem;
+    overflow-x: auto;
+}
+
+/* Images */
+img {
+    max-width: 100%;
+    border-radius: 0.5rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+}
+
+/* Footer */
+footer {
+    background-color: #1f2937;
+    color: #9ca3af;
+    padding: 1.5rem 0;
+}
+
+/* Section spacing */
+section {
+    margin-bottom: 3rem;
+}
+
+/* Links */
+a {
+    color: #fbbf24;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #1f2937;
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: #fbbf24;
+    border-radius: 10px;
+    border: 2px solid #1f2937;
+}

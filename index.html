@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MCLAREN OS1 API</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-900 text-white font-sans">
+
+  <!-- Header -->
+  <header class="text-center py-10 bg-gray-800 shadow-lg">
+    <h1 class="text-4xl font-bold text-yellow-400">MCLAREN OS1 API</h1>
+    <p class="mt-2 text-gray-300">Hybrid AI Engine: Text Chat + Image Generation + Smart Assistant</p>
+  </header>
+
+  <!-- Main content -->
+  <main class="max-w-4xl mx-auto mt-10 px-4">
+
+    <!-- API Test Section -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold text-yellow-400 mb-4">Test API Connection</h2>
+      <button onclick="testAPI()" class="bg-yellow-400 text-gray-900 font-bold px-5 py-2 rounded hover:bg-yellow-500">Test API</button>
+      <p id="apiStatus" class="mt-3 text-gray-300"></p>
+    </section>
+
+    <!-- API Endpoints Section -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold text-yellow-400 mb-4">Available Endpoints</h2>
+      <ul class="list-disc list-inside space-y-2 text-gray-300">
+        <li><b>GET /</b> → Welcome / API info</li>
+        <li><b>GET /status</b> → Models info (text_model & image_model)</li>
+        <li><b>POST /chat</b> → JSON: <code>{"prompt":"Hello MCLAREN"}</code></li>
+        <li><b>POST /image</b> → JSON: <code>{"prompt":"Futuristic McLaren car"}</code></li>
+        <li><b>POST /assistant</b> → JSON: <code>{"prompt":"Summarize this","context":"Meeting notes..."}</code></li>
+      </ul>
+    </section>
+
+    <!-- Interactive Chat Form -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold text-yellow-400 mb-4">Try Chat</h2>
+      <textarea id="chatInput" class="w-full p-3 rounded bg-gray-800 text-white" rows="3" placeholder="Type your prompt here..."></textarea>
+      <button onclick="sendChat()" class="mt-3 bg-yellow-400 text-gray-900 font-bold px-5 py-2 rounded hover:bg-yellow-500">Send</button>
+      <pre id="chatOutput" class="mt-4 p-3 bg-gray-800 rounded text-gray-300"></pre>
+    </section>
+
+    <!-- Interactive Image Form -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold text-yellow-400 mb-4">Generate Image</h2>
+      <textarea id="imageInput" class="w-full p-3 rounded bg-gray-800 text-white" rows="3" placeholder="Type your image prompt here..."></textarea>
+      <button onclick="generateImage()" class="mt-3 bg-yellow-400 text-gray-900 font-bold px-5 py-2 rounded hover:bg-yellow-500">Generate</button>
+      <div id="imageOutput" class="mt-4"></div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="text-center py-6 bg-gray-800 mt-12">
+    <p class="text-gray-400">© 2025 MCLAREN OS1. All rights reserved.</p>
+  </footer>
+
+  <!-- JS Scripts -->
+  <script src="config.js"></script>
+  <script>
+
+    // Test API Connection
+    async function testAPI() {
+      const statusEl = document.getElementById("apiStatus");
+      statusEl.textContent = "Checking API...";
+      try {
+        const res = await fetch(API_BASE + "/status");
+        if(res.ok){
+          const data = await res.json();
+          statusEl.textContent = "API is active ✅ Models: " + data.text_model + ", " + data.image_model;
+        } else {
+          statusEl.textContent = "API responded with error: " + res.status;
+        }
+      } catch(e) {
+        statusEl.textContent = "API is offline ❌ " + e.message;
+      }
+    }
+
+    // Chat
+    async function sendChat() {
+      const prompt = document.getElementById("chatInput").value;
+      const output = document.getElementById("chatOutput");
+      output.textContent = "Generating...";
+      try {
+        const res = await fetch(API_BASE + "/chat", {
+          method: "POST",
+          headers: {"Content-Type":"application/json"},
+          body: JSON.stringify({prompt})
+        });
+        const data = await res.json();
+        output.textContent = data.response || JSON.stringify(data);
+      } catch (e) {
+        output.textContent = "Error: " + e.message;
+      }
+    }
+
+    // Image Generation
+    async function generateImage() {
+      const prompt = document.getElementById("imageInput").value;
+      const outputDiv = document.getElementById("imageOutput");
+      outputDiv.innerHTML = "Generating...";
+      try {
+        const res = await fetch(API_BASE + "/image", {
+          method: "POST",
+          headers: {"Content-Type":"application/json"},
+          body: JSON.stringify({prompt})
+        });
+        const data = await res.json();
+        if(data.image_base64){
+          outputDiv.innerHTML = `<img src="data:image/png;base64,${data.image_base64}" class="rounded shadow-lg"/>`;
+        } else {
+          outputDiv.textContent = "Error: " + JSON.stringify(data);
+        }
+      } catch (e) {
+        outputDiv.textContent = "Error: " + e.message;
+      }
+    }
+  </script>
+
+</body>
+</html>
